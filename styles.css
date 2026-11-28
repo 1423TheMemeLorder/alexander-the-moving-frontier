@@ -281,6 +281,7 @@ body.effect-foundation .map-stage::after { box-shadow:inset 0 0 100px rgba(216,1
 /* Event details */
 .event-card { position:absolute; z-index:520; top:20px; left:20px; width:min(390px,calc(100% - 40px)); max-height:calc(100% - 166px); overflow:auto; padding:21px 22px 15px; background:linear-gradient(145deg,rgba(21,24,19,.97),rgba(12,14,11,.97)); border:1px solid rgba(216,173,89,.26); border-top:3px solid var(--gold); box-shadow:var(--shadow); backdrop-filter:blur(14px); transition:opacity .18s,transform .18s; }
 .event-card.is-empty { display:none; }
+.event-card.is-playing { display:none; }
 .card-close { position:absolute; top:6px; right:9px; border:0; background:transparent; color:var(--muted); font-size:20px; cursor:pointer; }
 .card-kicker { color:var(--gold); font-size:8px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; padding-right:24px; }
 .event-card h2 { font:600 23px/1.12 Cinzel,serif; margin:6px 0 4px; }
@@ -470,6 +471,7 @@ body, .app-shell { height:100vh; height:100dvh; }
   .nav-button, .card-nav span { font-size:9px; }
   .map-legend { left:8px; right:8px; bottom:calc(68px + env(safe-area-inset-bottom)); width:auto; max-width:none; flex-wrap:nowrap; overflow-x:auto; gap:12px; padding:8px 10px; font-size:8px; white-space:nowrap; scrollbar-width:none; }
   .map-legend::-webkit-scrollbar { display:none; }
+  .leaflet-container.route-playing .leaflet-tooltip.landmark-map-label { display:none; }
   .leaflet-control-attribution { margin:0 8px calc(112px + env(safe-area-inset-bottom)) 0!important; }
   .playback { left:7px; right:7px; min-width:0; bottom:max(7px,env(safe-area-inset-bottom)); min-height:58px; grid-template-columns:38px minmax(0,1fr) 42px 34px; gap:6px; padding:7px; }
   .play-button { width:34px; height:34px; }

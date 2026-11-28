@@ -1206,7 +1206,10 @@ function snapToSegment(startIndex) {
   const endIndex = Math.min(startIndex + 1, EVENTS.length - 1);
   if (endIndex === startIndex) return;
   const bounds = L.latLngBounds(routeSegments[endIndex]);
-  if (!map.getBounds().contains(bounds)) map.fitBounds(bounds.pad(0.85), { animate: false, maxZoom: 6 });
+  const needsCompactFocus = map.getSize().x <= 900 && map.getZoom() < 6;
+  if (!map.getBounds().contains(bounds) || needsCompactFocus) {
+    map.fitBounds(bounds.pad(0.85), { animate: false, maxZoom: 6 });
+  }
 }
 
 function animateStep() {
@@ -1242,11 +1245,15 @@ function animateStep() {
 function startPlayback() {
   if (currentIndex >= EVENTS.length - 1) selectEvent(0, true);
   playing = true; els.playIcon.textContent = "Ⅱ"; els.playButton.setAttribute("aria-label", "Pause timeline");
+  els.eventCard.classList.add("is-playing");
+  map.getContainer().classList.add("route-playing");
   snapToSegment(currentIndex); animateStep();
 }
 
 function stopPlayback() {
   playing = false; clearTimeout(playTimer); playTimer = null;
+  els.eventCard.classList.remove("is-playing");
+  map.getContainer().classList.remove("route-playing");
   if (animationFrame !== null) cancelAnimationFrame(animationFrame);
   animationFrame = null;
   routeDotMarker.setLatLng(eventCoords[currentIndex]);
