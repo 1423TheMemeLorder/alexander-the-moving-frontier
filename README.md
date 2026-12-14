@@ -1,4 +1,4 @@
-# Alexander · The Moving Frontier
+# Alexander the Great · The Moving Frontier
 
 
 An interactive historical atlas of Alexander the Great (Alexander III of Macedon), tracing his campaigns from Chaeronea in 338 BCE to his death in Babylon in 323 BCE. This is not a map of an empire at its maximum extent. It is a chronological reconstruction of decisions, battles, sieges, crossings, reversals, winter quarters, political settlements, and the long return from the Indus. The atlas is built around a simple rule: when the evidence is uncertain, the interface should say so instead of turning an ancient narrative into fake GPS precision.
@@ -49,11 +49,19 @@ Prefer to run the atlas on your own machine?
 
 ```text
 .
+├── .gitignore          # Local files and generated output to keep out of Git
 ├── index.html          # Interface structure and dialogs
 ├── styles.css          # Layout, map UI, responsive rules, and effects
 ├── app.js              # Events, sources, regions, map logic, and playback
-└── region-colors.json  # Portable default palette for historical regions
+├── region-colors.json  # Portable default palette for historical regions
+├── robots.txt          # Search crawler rules and sitemap location
+├── sitemap.xml         # Canonical public page for search engines
+└── 404.html            # GitHub Pages not-found page
 ```
+
+## Production and search metadata
+
+The site is a static GitHub Pages app. Its canonical URL, social preview metadata, and structured application data are in `index.html`; `robots.txt` and `sitemap.xml` describe the public page to search crawlers. Keep those URLs in sync if the site moves to another domain or repository path. The app needs JavaScript and an internet connection for Leaflet and map tiles.
 
 ## Historical basis
 
@@ -76,4 +84,4 @@ The source panel in the atlas links to the works used by the current event set:
 
 ## License
 
-No licence. Publicly visible open-source.
+No license file is included. The repository is publicly readable, but public visibility alone does not grant permission to reuse, modify, or redistribute its code or assets.
